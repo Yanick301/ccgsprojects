@@ -1,0 +1,46 @@
+81|VALEURS COMPTABLES DES CESSIONS D’IMMOBILISATIONS
+811|Valeurs comptables des cessions d’immobilisations incorporelles
+812|Valeurs comptables des cessions d’immobilisations corporelles
+816|Valeurs comptables des cessions d’immobilisations financières
+818|Valeurs comptables des cessions d’immobilisations reçues destinées à la vente provenant de dons et legs
+82|PRODUITS DES CESSIONS D’IMMOBILISATIONS
+821|Produits des cessions d’immobilisations incorporelles
+822|Produits des cessions d’immobilisations corporelles
+826|Produits des cessions d’immobilisations financières
+828|Produits des cessions d’immobilisations reçues destinées à la vente provenant de dons et legs
+83|CHARGES HORS ACTIVITES ORDINAIRES
+831|Charges H.A.O. constatées
+8311|Dons en nature H.A.O. non affectés
+8315|Dons en nature H.A.O. affectés
+832|Dons en nature H.A.O. à distribuer
+834|Pertes sur créances H.A.O.
+836|Abandons de créances consentis
+838|Transferts de charges H.A.O.
+839|Charges pour dépréciations et provisions pour risques à court terme H.A.O.
+84|REVENUS HORS ACTIVITES ORDINAIRES
+841|Produits H.A.O. constatés
+8411|Dons en nature HAO vendus
+8412|Prestations de services en nature HAO
+8415|Dons en nature HAO à distribuer
+842|Contributions volontaires en nature
+843|Contributions volontaires en numéraire
+846|Abandons de créances obtenus
+848|Transferts de produits H.A.O
+849|Reprises de charges pour dépréciations et provisions pour risques à court terme
+85|DOTATIONS HORS ACTIVITES ORDINAIRES
+851|Dotations aux provisions réglementées
+852|Dotations aux amortissements H.A.O,
+853|Dotations aux dépréciations H.A.O.
+854|Dotations aux provisions pour risques et charges H.A.O.
+858|Autres dotations H.A.O
+86|REPRISES D'AMORTISSEMENTS, PROVISIONS ET DEPRECIATIONS HAO.
+861|Reprises de provisions réglementées
+862|Reprises d’amortissements H.A.O.
+863|Reprises de dépréciations H.A.O.
+864|Reprises de provisions pour risques et charges H.A.O.
+868|Autres reprises H.A.O.
+87|VARIATIONS DE STOCKS DE DONS EN NATURE HAO
+88|SUBVENTIONS D'ÉQUILIBRE
+881|Subventions d’équilibre, État
+884|Subventions d’équilibre, Collectivités publiques
+888|Autres subventions d’équilibre

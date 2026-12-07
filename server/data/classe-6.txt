@@ -1,0 +1,261 @@
+60|ACHATS ET VARIATIONS DE STOCKS
+601|Achats de biens et services liés à l’activité
+6011|Achats de biens et services liés à l’activité dans l'Etat partie
+6012|Achats de biens et services liés à l’activité dans la Région
+6013|Achats de biens et services liés à l’activité hors Région
+6015|Frais sur achats de biens et services liés à l’activité
+6019|Rabais, Remises et Ristournes obtenus (non ventilés)
+602|Achats de marchandises, de matières premières et fournitures liées
+6021|Achats de marchandises et matières premières dans l’État partie
+6022|Achats de marchandises et matières premières dans la Région
+6023|Achats de marchandises et matières premières hors Région
+6025|Frais sur achats de marchandises et matières
+6029|Rabais, Remises et Ristournes obtenus (non ventilés)
+603|Variations des stocks de biens achetés et reçus en dons en nature à distribuer
+6031|Variations des stocks de biens et services liés à l’activité
+6032|Variations des stocks de marchandises
+6033|Variations des stocks de matières premières et fournitures liées
+6034|Variations des stocks d’autres approvisionnements
+6035|Variations de stocks de dons en nature à distribuer
+604|Achats stockés de matières et fournitures consommables
+6041|Matières consommables
+6042|Matières combustibles
+6043|Produits d'entretien
+6045|Frais sur achats de matières et fournitures consommables
+6046|Fournitures de magasin
+6047|Fournitures de bureau
+6049|Rabais, Remises et Ristournes obtenus (non ventilés)
+605|Autres achats
+6051|Fournitures non stockables Eau
+6052|Fournitures non stockables - Électricité
+6053|Fournitures non stockables — Autres énergies
+6054|Fournitures d'entretien non stockables
+6055|Fournitures de bureau non stockables
+6056|Achats de petit matériel et outillage
+6057|Achats d’études et prestations de services
+6058|Achats de travaux, matériels et équipements
+6059|Rabais, Remises et Ristournes obtenus (non ventilés)
+606|Achats autres activités
+6061|Billetteries
+6062|Tombola et autres jeux
+6063|Bons d’achats
+6064|Voyages et sorties
+6068|Autres activités
+608|Achats d'emballages
+6081|Emballages perdus
+6082|Emballages récupérables non identifiables
+6083|Emballages à usage mixte
+6085|Frais sur achats d’emballages
+6089|Rabais, Remises et Ristournes obtenus (non ventilés)
+61|TRANSPORTS
+612|Transports sur ventes
+613|Transports pour le compte de tiers
+614|Transports du personnel
+616|Transports de plis
+618|Autres frais de transport
+6181|Voyages et déplacements
+6183|Transports administratifs
+619|Rabais, Remises et Ristournes Obtenus (non ventilés)
+62|SERVICES EXTÉRIEURS
+621|Sous-traitance générale
+622|Locations, charges locatives
+6221|Locations de terrains
+6222|Locations de bâtiments
+6223|Locations de matériels et outillages
+6224|Malis sur emballages
+6225|Locations d'emballages
+6226|Fermages et loyers du foncier
+6228|Locations et charges locatives diverses
+623|Redevances de location-acquisition
+6232|Crédit-bail immobilier
+6233|Crédit-bail mobilier
+6234|Location-vente
+6238|Autres contrats de location-acquisition
+624|Entretien, réparation, remise en état et maintenance
+6241|Entretien et réparation des biens immobiliers
+6242|Entretien et réparation des biens mobiliers
+6243|Maintenance
+6244|Charges de démantèlement et remise en état
+6248|Autres entretiens et réparation
+625|Primes d’assurance
+6251|Assurances multirisques
+6252|Assurances matériel de transport
+6253|Assurances risques d'exploitation
+6258|Autres primes d'assurances
+626|Études, recherches et documentation
+6261|Études et recherches
+6265|Documentation générale
+6266|Documentation technique
+627|Publicité, publications, relations publiques
+6271|Annonces, insertions
+6272|Catalogues, imprimés publicitaires
+6273|Congrès, universités et assimilés
+6274|Manifestations
+6275|Publications
+6277|Frais de colloques, séminaires, conférences
+6278|Autres charges de publicité et relations publiques
+628|Frais de télécommunications
+6281|Frais de téléphone
+6283|Frais de télécopie
+6284|Frais d'internet
+6288|Autres frais de télécommunications
+63|AUTRES SERVICES EXTÉRIEURS
+631|Frais bancaires
+6311|Frais sur titres (vente, garde)
+6312|Frais sur effets
+6313|Location de coffres
+6315|Commissions sur cartes de crédit
+6316|Frais d'émission d'emprunts
+6317|Frais sur instruments de monnaie électronique
+6318|Autres frais bancaires
+632|Rémunérations d’intermédiaires et de conseils
+6322|Commissions
+6324|Honoraires des professions règlementées
+6325|Frais d’actes et de contentieux
+6327|Rémunérations des autres prestataires de services
+6328|Divers frais
+633|Frais de formation
+634|Redevances pour brevets, licences, logiciels, sites internet, concessions et droits et valeurs similaires
+6342|Redevances pour brevets, licences
+6343|Redevances pour logiciels
+6345|Redevances pour sites internet
+6346|Redevances pour concessions, droits et valeurs similaires
+6348|Autres redevances
+635|Cotisations
+6351|Cotisations
+6358|Concours divers
+636|Frais de recherche de fonds
+637|Rémunérations de personnel extérieur à l’entité
+6371|Personnel intérimaire
+6372|Personnel détaché ou prêté à l'entité
+638|Autres charges externes
+6381|Frais de recrutement du personnel
+6382|Frais de déménagement
+6383|Réceptions
+6384|Missions
+6385|Charges de copropriété
+6388|Charges externes diverses
+64|IMPÔTS ET TAXES
+641|Impôts et taxes directs
+6411|Impôts fonciers et taxes annexes
+6412|Licences et taxes annexes
+6413|Taxes sur appointements et salaires
+6414|Taxes d'apprentissage
+6415|Formation professionnelle continue
+6416|Patente ou contribution économique locale
+6418|Autres impôts et taxes directs
+645|Impôts et taxes indirects
+646|Droits d’enregistrement
+6461|Droits de mutation
+6462|Droits de timbre
+6464|Vignettes
+6468|Autres droits d'enregistrement
+647|Pénalités, amendes fiscales
+6471|Pénalités d’assiette, impôts directs
+6472|Pénalités d’assiette, impôts indirects
+6473|Pénalités de recouvrement, impôts directs
+6474|Pénalités de recouvrement, impôts indirects
+6478|Autres pénalités et amendes fiscales
+648|Autres impôts et taxes
+649|Dégrèvements et annulations des impôts et taxes
+65|AUTRES CHARGES
+651|Pertes sur créances adhérents, clients et autres débiteurs
+6511|Clients-usagers
+6512|Adhérents
+6515|Autres débiteurs
+652|Subventions accordées par l’entité
+654|Dons en nature courants à distribuer
+6541|Dons en nature courants à distribuer non affectés
+6545|Dons en nature courants à distribuer affectés
+657|Pénalités et amendes pénales
+658|Charges diverses
+659|Charges pour dépréciations et provisions pour risques à court terme d’exploitation
+6591|Provisions sur risques à court terme
+6593|Charges pour dépréciations sur stocks
+6594|Charges pour dépréciations sur créances
+6598|Autres charges pour dépréciations et provisions pour risques à court terme
+66|CHARGES DE PERSONNEL
+661|Rémunérations directes versées au personnel national
+6611|Appointements salaires et commissions
+6612|Primes et gratifications
+6613|Congés payés
+6614|Indemnités de préavis et de licenciement
+6615|Indemnités de maladie versées aux travailleurs
+6616|Supplément familial
+6617|Avantages en nature
+6618|Autres rémunérations directes
+662|Rémunérations directes versées au personnel non national
+6621|Appointements salaires et commissions
+6622|Primes et gratifications
+6623|Congés payés
+6624|Indemnités de préavis et de licenciement
+6625|Indemnités de maladie versées aux travailleurs
+6626|Supplément familial
+6627|Avantages en nature
+6628|Autres rémunérations directes
+663|Indemnités forfaitaires versées au personnel
+6631|Indemnités de logement
+6632|Indemnités de représentation
+6633|Indemnités d’expatriation
+6634|Indemnités de transport
+6638|Autres indemnités et avantages divers
+664|Charges sociales
+6641|Charges sociales sur rémunération du personnel national
+6642|Charges sociales sur rémunération du personnel non national
+665|Habillement et équipement du personnel
+667|Rémunération transférée de personnel extérieur
+6671|Personnel intérimaire
+6672|Personnel détaché ou prêté à l'entité
+668|Autres charges sociales
+6681|Versements aux syndicats et assimilés
+6682|Versements aux comités d'hygiène et de sécurité
+6683|Versements et contributions aux autres œuvres sociales
+6684|Médecine du travail et pharmacie
+6685|Assurances et organismes de santé
+6686|Assurances retraite et fonds de pensions
+6687|Majorations et pénalités sociales
+6688|Charges sociales diverses
+669|Dégrèvements et annulations des charges sociales
+67|FRAIS FINANCIERS ET CHARGES ASSIMILEES
+671|Intérêts des emprunts
+6711|Emprunts obligataires
+6712|Emprunts auprès des établissements de crédit
+6713|Primes de remboursement des obligations
+672|Intérêts dans loyers de location-acquisition
+6721|Intérêts dans loyers de location-acquisition/crédit-bail immobilier
+6722|Intérêts dans loyers de location-acquisition/crédit-bail mobilier
+6723|Intérêts dans loyers de location-acquisition/location-vente
+6724|Intérêts dans loyers des autres locations-acquisition
+673|Escomptes accordés
+674|Autres intérêts
+6741|Avances reçues et dépôts créditeurs
+6742|Comptes courants bloqués
+6744|Intérêts sur dettes commerciales
+6745|Intérêts bancaires et sur opérations de financement (escompte...)
+6748|Intérêts sur dettes diverses
+676|Pertes de change financières
+677|Pertes sur titres de placement
+6771|Pertes sur cessions de titres de placement
+678|Pertes et charges sur risques financiers
+6781|sur rentes viagères
+6782|sur opérations financières
+679|Charges pour dépréciations et provisions pour risques à court terme financières
+6791|sur risques financiers
+6795|sur titres de placement
+6798|Autres charges pour dépréciations et provisions pour risques à court terme financières
+68|DOTATIONS AUX AMORTISSEMENTS
+680|Dotations aux amortissements d’usufruit temporaire
+681|Dotations aux amortissements d’exploitation
+6812|Dotations aux amortissements des immobilisations incorporelles
+6813|Dotations aux amortissements des immobilisations corporelles
+69|DOTATIONS AUX PROVISIONS ET AUX DÉPRÉCIATIONS
+691|Dotations aux provisions et aux dépréciations d’exploitation
+6911|Dotations aux provisions pour risques et charges
+6913|Dotations aux dépréciations des immobilisations incorporelles
+6914|Dotations aux dépréciations des immobilisations corporelles
+695|Dotations aux dépréciations d’immobilisations destinées à la vente provenant des dons et legs non encore reçus et d’usufruit temporaire
+6951|Dotations aux dépréciations d’usufruit temporaire
+6952|Dotations aux dépréciations d’immobilisations destinées à la vente provenant des dons et legs non encore reçus
+697|Dotations aux provisions et aux dépréciations financières
+6971|Dotations aux provisions pour risques et charges
+6972|Dotations aux dépréciations des immobilisations financières

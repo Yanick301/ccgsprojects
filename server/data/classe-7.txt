@@ -1,0 +1,96 @@
+70|REVENUS
+701|Cotisations des adhérents
+702|Quote-part de fonds d’administration transférés
+703|Quote-part de dotation consomptible transférée
+704|Revenus liés à la générosité
+7041|Dons
+7042|Legs
+7043|Deniers du culte
+7044|Zakat, Dime, quête et assimilées
+7045|Célébrations
+7046|Mécénats
+7047|Parrainage
+7048|Autres revenus liés à la générosité
+705|Ventes marchandises, services et produits finis
+7051|Ventes marchandises
+7052|Services vendus
+7053|Ventes de produits finis
+7054|Ventes de produits intermédiaires
+7055|Ventes de produits résiduels
+706|Revenus des manifestations
+707|Produits accessoires
+708|Autres revenus
+7081|Ventes de dons en nature
+7082|Revenus d’usufruit
+71|SUBVENTIONS D'EXPLOITATION
+711|Subventions d'exploitation versées par l’État et les Collectivités publiques
+713|Subventions d’exploitation versées par les organismes nationaux et internationaux
+718|Autres subventions d’exploitation
+72|PRODUCTION IMMOBILISEE
+721|Production immobilisée, immobilisations incorporelles
+722|Production immobilisée, immobilisations corporelles
+724|Production auto-consommée
+726|Production immobilisée, immobilisations financières
+73|VARIATIONS DES STOCKS DE BIENS PRODUITS
+735|Variations des stocks de produits finis et services en cours
+736|Variations des stocks de produits finis, produits intermédiaires et résiduels.
+75|AUTRES PRODUITS
+751|Profits sur créances Adhérents, clients-usagers, et autres débiteurs
+752|Contribution du fondateur
+754|Dons en nature courants
+7542|Dons en nature courants reçus à distribuer
+758|Produits divers
+7582|Indemnités d'assurances reçues
+7583|Abandons de frais par les bénévoles
+7588|Autres produits divers
+759|Reprises de charges pour dépréciations et provisions pour risques à court terme d’exploitation
+7591|Reprises provisions sur risques à court terme
+7593|Reprises de charges pour dépréciations sur stocks
+7594|Reprises de charges pour dépréciations sur créances
+7598|Autres reprises de charges pour dépréciations et provisions pour risques à court terme d’exploitation
+77|REVENUS FINANCIERS ET PRODUITS ASSIMILES
+771|Intérêts de prêts et créances diverses
+7712|Intérêts de prêts
+7713|Intérêts sur créances diverses
+772|Revenus de participations et autres titres immobilisés
+7721|Revenus des titres de participation
+7722|Revenus autres titres immobilisés
+773|Escomptes obtenus
+774|Revenus de placement
+7745|Revenus des obligations
+7746|Revenus des titres de placement
+7747|Revenus des dépôts à terme et opérations assimilées
+7748|Autres revenus de placement
+776|Gains de change financiers
+777|Gains sur cessions de titres de placement
+778|Gains sur risques financiers
+7781|Gains sur rentes viagéres
+7782|Gains sur opérations financières
+779|Reprises de charges pour dépréciations et provisions pour risques à court terme financières
+7791|Reprises de provisions sur risques financiers
+7795|Reprises de charges pour dépréciations sur titres de placement
+7798|Autres reprises de charges pour dépréciations et provisions pour risques à court terme financières
+78|TRANSFERTS DE CHARGES
+781|Transferts de charges d’exploitation
+787|Transferts de charges financières
+79|REPRISES DE PROVISIONS, DE DEPRECIATIONS ET AUTRES
+791|Reprises de provisions et dépréciations d'exploitation
+7911|Reprises de provisions pour risques et charges
+7913|Reprises de dépréciations des immobilisations incorporelles
+7914|Reprises de dépréciations des immobilisations corporelles
+792|Reprises de fonds affectés et provenant des dons et legs d’immobilisations
+7923|Reprises de fonds affectés provenant de dons et legs d’immobilisations
+7925|Reprises de fonds affectés à un projet spécifique
+7928|Autres reprises de fonds affectés
+795|Reprises des dépréciations d’immobilisations reçues destinées à la vente provenant des dons et legs et d’usufruit temporaire
+7951|Reprises des dépréciations d’usufruit temporaire
+7952|Reprises des dépréciations d’immobilisations reçues destinées à la vente provenant des dons et legs
+796|Reprises des fonds reportés
+7961|Reprises de fonds reportés provenant de la donation temporaire d’usufruit
+7962|Reprises de fonds reportés provenant de dons et legs d’immobilisations reçues destinées à la vente
+7968|Autres reprises de fonds reportés
+797|Reprises de provisions et dépréciations financiéres
+7971|Reprises de provisions pour risques et charges
+7972|Reprises de dépréciations des immobilisations financières
+798|Reprises d’amortissements
+799|Reprises de subventions d’investissement
