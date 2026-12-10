@@ -27,6 +27,8 @@ export interface UtilisateurCompte {
   expireLe: string | null;
   ownerAdminId: string | null;
   preferences?: UserPreferences;
+  /** Version des CGU acceptées et date d'acceptation (ex. « 2026-12@2026-12-10T… »). */
+  cguAcceptees?: string;
   createdAt: string;
 }
 
@@ -57,6 +59,38 @@ export interface SubAccountSummary extends UtilisateurCompte {
   dossierIds: string[];
 }
 
+/** Renseignements de la fiche d'identification (fiche R1) de la liasse. */
+export interface IdentiteEntite {
+  sigle?: string;
+  adresse?: string;
+  bp?: string;
+  ville?: string;
+  telephone?: string;
+  email?: string;
+  greffe?: string;
+  rccm?: string;
+  repertoireEntites?: string;
+  caisseSociale?: string;
+  codeImportateur?: string;
+  codeActivite?: string;
+  activite?: string;
+  contactNom?: string;
+  contactAdresse?: string;
+  contactTelephone?: string;
+  contactEmail?: string;
+  contactQualite?: string;
+  dirigeantNom?: string;
+  dirigeantNationalite?: string;
+  dirigeantQualite?: string;
+  dirigeantIfu?: string;
+  dirigeantAdresse?: string;
+  signataireNom?: string;
+  signataireQualite?: string;
+  dateSignature?: string; // YYYY-MM-DD
+  approuveAG?: boolean;
+  centreImpots?: string;
+}
+
 export interface Dossier {
   id: string;
   nom: string;
@@ -67,6 +101,7 @@ export interface Dossier {
   deviseCode: string;
   deviseDecimales: number;
   nif?: string;
+  identite?: IdentiteEntite;
   modeBudget: ModeBudget;
   intangibiliteApresValidation: boolean;
   ownerUserId?: string;

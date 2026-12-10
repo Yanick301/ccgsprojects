@@ -32,7 +32,7 @@ test('Postgres : écriture puis rechargement identique, mails en file', async ()
 
   const reg = registerAdminAccount({
     nom: 'Awa Koné', structureNom: 'Cabinet Koné', email: 'Awa@Kone.test', password: 'Motdepasse#2026',
-    typeComptabilite: 'syscohada', pays: 'BJ',
+    typeComptabilite: 'syscohada', pays: 'BJ', acceptCgu: true,
   });
   const dossierId = reg.dossier.id;
   const ex = reg.exercice;

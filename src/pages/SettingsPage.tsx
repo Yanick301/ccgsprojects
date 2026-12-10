@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api, type DossierBundle } from '../api';
-import type { Exercice, RegimeFiscal, RoleMembre, UtilisateurCompte } from '../lib/types';
+import type { Exercice, IdentiteEntite, RegimeFiscal, RoleMembre, UtilisateurCompte } from '../lib/types';
 import type { Locale } from '../i18n';
 import { ROLE_LABEL } from '../lib/permissions';
 import type { RouteKey } from '../components/Shell';
@@ -66,6 +66,7 @@ export function SettingsPage({
   const [dossierRegime, setDossierRegime] = useState<RegimeFiscal>(bundle.dossier.regime);
   const [dossierDevise, setDossierDevise] = useState(bundle.dossier.deviseCode);
   const [intangibilite, setIntangibilite] = useState(bundle.dossier.intangibiliteApresValidation);
+  const [identite, setIdentite] = useState<IdentiteEntite>(bundle.dossier.identite ?? {});
   const [savingEntity, setSavingEntity] = useState(false);
   const [savingProfile, setSavingProfile] = useState(false);
 
@@ -83,6 +84,7 @@ export function SettingsPage({
     setDossierRegime(bundle.dossier.regime);
     setDossierDevise(bundle.dossier.deviseCode);
     setIntangibilite(bundle.dossier.intangibiliteApresValidation);
+    setIdentite(bundle.dossier.identite ?? {});
   }, [bundle.dossier]);
 
   const isAdmin = activeRole === 'admin';
@@ -98,6 +100,7 @@ export function SettingsPage({
         regime: dossierRegime,
         deviseCode: dossierDevise.trim().toUpperCase() || 'XOF',
         intangibiliteApresValidation: intangibilite,
+        identite,
       });
       await onRefresh();
       onNotify('Paramètres du dossier enregistrés.', 'success');
@@ -310,6 +313,106 @@ export function SettingsPage({
                 <div className="text-[14.5px] font-bold text-[var(--color-text)] mt-0.5">
                   {exercice.libelle} ({exercice.statut})
                 </div>
+              </div>
+            </div>
+
+
+            <div className="pt-4 border-t border-[var(--color-border)] space-y-3">
+              <div>
+                <h3 className="font-display text-[15px] font-bold text-[var(--color-text)]">Identité de l’entité (e-bilan)</h3>
+                <p className="text-[12.5px] text-[var(--color-text-muted)]">Ces informations alimentent la page de garde et la fiche R1 de la liasse.</p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <GlassInput
+                  label="Sigle"
+                  disabled={!isAdmin}
+                  value={identite.sigle ?? ''}
+                  onChange={(e) => setIdentite((v) => ({ ...v, sigle: e.target.value }))}
+                />
+                <GlassInput
+                  label="Adresse"
+                  disabled={!isAdmin}
+                  value={identite.adresse ?? ''}
+                  onChange={(e) => setIdentite((v) => ({ ...v, adresse: e.target.value }))}
+                />
+                <GlassInput
+                  label="Boîte postale"
+                  disabled={!isAdmin}
+                  value={identite.bp ?? ''}
+                  onChange={(e) => setIdentite((v) => ({ ...v, bp: e.target.value }))}
+                />
+                <GlassInput
+                  label="Ville"
+                  disabled={!isAdmin}
+                  value={identite.ville ?? ''}
+                  onChange={(e) => setIdentite((v) => ({ ...v, ville: e.target.value }))}
+                />
+                <GlassInput
+                  label="Téléphone"
+                  disabled={!isAdmin}
+                  value={identite.telephone ?? ''}
+                  onChange={(e) => setIdentite((v) => ({ ...v, telephone: e.target.value }))}
+                />
+                <GlassInput
+                  label="E-mail"
+                  disabled={!isAdmin}
+                  value={identite.email ?? ''}
+                  onChange={(e) => setIdentite((v) => ({ ...v, email: e.target.value }))}
+                />
+                <GlassInput
+                  label="N° RCCM"
+                  disabled={!isAdmin}
+                  value={identite.rccm ?? ''}
+                  onChange={(e) => setIdentite((v) => ({ ...v, rccm: e.target.value }))}
+                />
+                <GlassInput
+                  label="Greffe"
+                  disabled={!isAdmin}
+                  value={identite.greffe ?? ''}
+                  onChange={(e) => setIdentite((v) => ({ ...v, greffe: e.target.value }))}
+                />
+                <GlassInput
+                  label="N° caisse sociale"
+                  disabled={!isAdmin}
+                  value={identite.caisseSociale ?? ''}
+                  onChange={(e) => setIdentite((v) => ({ ...v, caisseSociale: e.target.value }))}
+                />
+                <GlassInput
+                  label="Activité principale"
+                  disabled={!isAdmin}
+                  value={identite.activite ?? ''}
+                  onChange={(e) => setIdentite((v) => ({ ...v, activite: e.target.value }))}
+                />
+                <GlassInput
+                  label="Code activité"
+                  disabled={!isAdmin}
+                  value={identite.codeActivite ?? ''}
+                  onChange={(e) => setIdentite((v) => ({ ...v, codeActivite: e.target.value }))}
+                />
+                <GlassInput
+                  label="Centre des impôts"
+                  disabled={!isAdmin}
+                  value={identite.centreImpots ?? ''}
+                  onChange={(e) => setIdentite((v) => ({ ...v, centreImpots: e.target.value }))}
+                />
+                <GlassInput
+                  label="Dirigeant"
+                  disabled={!isAdmin}
+                  value={identite.dirigeantNom ?? ''}
+                  onChange={(e) => setIdentite((v) => ({ ...v, dirigeantNom: e.target.value }))}
+                />
+                <GlassInput
+                  label="Signataire"
+                  disabled={!isAdmin}
+                  value={identite.signataireNom ?? ''}
+                  onChange={(e) => setIdentite((v) => ({ ...v, signataireNom: e.target.value }))}
+                />
+                <GlassInput
+                  label="Qualité du signataire"
+                  disabled={!isAdmin}
+                  value={identite.signataireQualite ?? ''}
+                  onChange={(e) => setIdentite((v) => ({ ...v, signataireQualite: e.target.value }))}
+                />
               </div>
             </div>
 

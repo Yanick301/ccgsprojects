@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Calculator, CheckCircle2, FileDown, ShieldAlert } from 'lucide-react';
 import { api, type DossierBundle } from '../api';
-import { exporterEBilan } from '../lib/excel';
 import {
   calculerDeclarationTva,
   calculerEtatsFinanciers,
@@ -9,6 +8,7 @@ import {
   formatMontant,
 } from '../lib/accounting';
 import type { Exercice, RegimeFiscal } from '../lib/types';
+import { NOTES_ACTIF, NOTES_PASSIF, NOTES_RESULTAT } from '../lib/liasseNotes';
 
 interface EtatsFinanciersPageProps {
   bundle: DossierBundle;
@@ -48,6 +48,17 @@ export function EtatsFinanciersPage({
     const idx = bundle.exercices.findIndex((x) => x.id === exercice.id);
     return idx > 0 ? bundle.exercices[idx - 1] : null;
   }, [bundle.exercices, exercice.id]);
+
+  const etatsPrec = useMemo(() => {
+    if (!prevExercice) return null;
+    const idx = bundle.exercices.findIndex((x) => x.id === prevExercice.id);
+    const avant = idx > 0 ? bundle.exercices[idx - 1] : null;
+    return calculerEtatsFinanciers(regime, bundle.comptes, bundle.ecritures, bundle.lignes, prevExercice.id, bundle.journaux, avant?.id, {
+      referentiel: bundle.dossier.referentiel,
+      deviseCode: bundle.dossier.deviseCode,
+      immobilisations: bundle.immobilisations,
+    });
+  }, [bundle.comptes, bundle.dossier.deviseCode, bundle.dossier.referentiel, bundle.ecritures, bundle.exercices, bundle.immobilisations, bundle.journaux, bundle.lignes, prevExercice, regime]);
 
   const etats = useMemo(
     () =>
@@ -167,13 +178,16 @@ export function EtatsFinanciersPage({
           <button
             type="button"
             onClick={() =>
-              exporterEBilan(bundle, exercice, etats)
+              api
+                .downloadFile(`/api/dossiers/${bundle.dossier.id}/export/ebilan?exerciceId=${exercice.id}`, 'e-bilan.xlsm')
                 .catch((err) => onNotify(err instanceof Error ? err.message : 'Export impossible', 'error'))
             }
-            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-[#0B4878] text-[#0B4878] hover:bg-[#0B4878]/5 text-[13px] font-semibold whitespace-nowrap shrink-0"
+            disabled={bundle.dossier.referentiel !== 'syscohada' || bundle.dossier.regime !== 'normal'}
+            title={bundle.dossier.referentiel !== 'syscohada' || bundle.dossier.regime !== 'normal' ? 'La liasse e-bilan disponible est celle du Système normal SYSCOHADA.' : undefined}
+            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-[#0B4878] text-[#0B4878] hover:bg-[#0B4878]/5 text-[13px] font-semibold whitespace-nowrap shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <FileDown className="w-4 h-4" />
-            Version e-bilan (.xlsx)
+            Version e-bilan (.xlsm)
           </button>
 
           <button
@@ -189,6 +203,14 @@ export function EtatsFinanciersPage({
           </button>
         </div>
       </div>
+
+      {(bundle.dossier.referentiel !== 'syscohada' || bundle.dossier.regime !== 'normal') && (
+        <div className="rounded-[10px] border border-[#F0D9A8] bg-[#FFF8E6] px-4 py-3 text-[13px] text-[#7A5600]">
+          La liasse e-bilan officielle (.xlsm) n’est disponible que pour le Système normal SYSCOHADA. Pour ce dossier
+          ({bundle.dossier.referentiel === 'syscebnl' ? 'SYSCEBNL' : bundle.dossier.regime === 'smt' ? 'SMT' : 'Système allégé'}),
+          les états ci-dessous restent calculés et exportables en PDF ; le modèle officiel correspondant n’est pas encore intégré.
+        </div>
+      )}
 
       {/* Status banner */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[#DCE3EA] bg-white px-4 py-3">
@@ -234,6 +256,15 @@ export function EtatsFinanciersPage({
         ))}
       </div>
 
+      {(tab === 'bilan' || tab === 'resultat' || tab === 'tft') && (
+        <div className="card-surface px-4 py-3 grid gap-x-6 gap-y-1 text-[12.5px] sm:grid-cols-2 xl:grid-cols-4">
+          <div><span className="text-[#5A6C7F]">Dénomination sociale : </span><strong>{bundle.dossier.nom}</strong></div>
+          <div><span className="text-[#5A6C7F]">Identifiant fiscal unique (IFU) : </span><strong className="font-mono-num">{bundle.dossier.nif || 'non renseigné'}</strong></div>
+          <div><span className="text-[#5A6C7F]">Exercice clos le : </span><strong>{formatDateFr(exercice.fin)}</strong></div>
+          <div><span className="text-[#5A6C7F]">Durée (en mois) : </span><strong>{Math.max(1, Math.round(((new Date(exercice.fin).getTime() - new Date(exercice.debut).getTime()) / 86400000 + 1) / 30.4375))}</strong></div>
+        </div>
+      )}
+
       {tab === 'bilan' && (
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
           {/* Actif */}
@@ -243,14 +274,16 @@ export function EtatsFinanciersPage({
               <span className="font-mono-num text-[13px] text-[#42C6AE]">Net : {formatMontant(etats.totalActifNet)}</span>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-[12.5px]">
+              <table className="w-full min-w-[520px] text-[12.5px]">
                 <thead className="bg-[#EEF3F8] border-b border-[#DCE3EA] text-[10.5px] font-semibold uppercase tracking-wider text-[#5A6C7F]">
                   <tr>
-                    <th scope="col" className="text-left px-3 py-2.5 w-12">Réf</th>
-                    <th scope="col" className="text-left px-2 py-2.5">Poste</th>
-                    <th scope="col" className="text-right px-2 py-2.5">Brut</th>
-                    <th scope="col" className="text-right px-2 py-2.5">Amort/Prov</th>
-                    <th scope="col" className="text-right px-3 py-2.5">Net N</th>
+                    <th scope="col" className="whitespace-nowrap text-left px-3 py-2.5 w-12">Réf</th>
+                    <th scope="col" className="whitespace-nowrap text-left px-2 py-2.5">Actif</th>
+                    <th scope="col" className="whitespace-nowrap text-center px-2 py-2.5">Note</th>
+                    <th scope="col" className="whitespace-nowrap text-right px-2 py-2.5">Brut</th>
+                    <th scope="col" className="whitespace-nowrap text-right px-2 py-2.5">Amort. / dépr.</th>
+                    <th scope="col" className="whitespace-nowrap text-right px-2 py-2.5">Net N</th>
+                    <th scope="col" className="whitespace-nowrap text-right px-3 py-2.5">Net N-1</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#EEF3F8]">
@@ -266,7 +299,7 @@ export function EtatsFinanciersPage({
                       <React.Fragment key={p.ref}>
                         {p.section && (
                           <tr className="bg-[#F4F7FA]">
-                            <td colSpan={5} className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0B4878]">
+                            <td colSpan={7} className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0B4878]">
                               {p.section}
                             </td>
                           </tr>
@@ -274,9 +307,11 @@ export function EtatsFinanciersPage({
                         <tr className={rowClass}>
                           <td className="px-3 py-2 font-mono-num font-bold">{p.ref}</td>
                           <td className="px-2 py-2">{p.libelle}</td>
+                          <td className="px-2 py-2 text-center font-mono-num text-[#5A6C7F]">{NOTES_ACTIF[p.ref] ?? ''}</td>
                           <td className="px-2 py-2 num">{formatMontant(p.brut ?? 0)}</td>
                           <td className="px-2 py-2 num">{formatMontant(p.amortProv ?? 0)}</td>
-                          <td className="px-3 py-2 num font-semibold">{formatMontant(p.net)}</td>
+                          <td className="px-2 py-2 num font-semibold">{formatMontant(p.net)}</td>
+                          <td className="px-3 py-2 num">{formatMontant(p.netPrecedent ?? 0)}</td>
                         </tr>
                       </React.Fragment>
                     );
@@ -293,13 +328,14 @@ export function EtatsFinanciersPage({
               <span className="font-mono-num text-[13px] text-[#42C6AE]">Total : {formatMontant(etats.totalPassif)}</span>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-[12.5px]">
+              <table className="w-full min-w-[520px] text-[12.5px]">
                 <thead className="bg-[#EEF3F8] border-b border-[#DCE3EA] text-[10.5px] font-semibold uppercase tracking-wider text-[#5A6C7F]">
                   <tr>
-                    <th scope="col" className="text-left px-3 py-2.5 w-12">Réf</th>
-                    <th scope="col" className="text-left px-2 py-2.5">Poste</th>
-                    <th scope="col" className="text-right px-3 py-2.5">Net N</th>
-                    {prevExercice && <th scope="col" className="text-right px-3 py-2.5">Net N-1</th>}
+                    <th scope="col" className="whitespace-nowrap text-left px-3 py-2.5 w-12">Réf</th>
+                    <th scope="col" className="whitespace-nowrap text-left px-2 py-2.5">Passif</th>
+                    <th scope="col" className="whitespace-nowrap text-center px-2 py-2.5">Note</th>
+                    <th scope="col" className="whitespace-nowrap text-right px-3 py-2.5">Net N</th>
+                    <th scope="col" className="whitespace-nowrap text-right px-3 py-2.5">Net N-1</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#EEF3F8]">
@@ -315,7 +351,7 @@ export function EtatsFinanciersPage({
                       <React.Fragment key={p.ref}>
                         {p.section && (
                           <tr className="bg-[#F4F7FA]">
-                            <td colSpan={prevExercice ? 4 : 3} className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0B4878]">
+                            <td colSpan={5} className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0B4878]">
                               {p.section}
                             </td>
                           </tr>
@@ -323,8 +359,9 @@ export function EtatsFinanciersPage({
                         <tr className={rowClass}>
                           <td className="px-3 py-2 font-mono-num font-bold">{p.ref}</td>
                           <td className="px-2 py-2">{p.libelle}</td>
+                          <td className="px-2 py-2 text-center font-mono-num text-[#5A6C7F]">{NOTES_PASSIF[p.ref] ?? ''}</td>
                           <td className="px-3 py-2 num font-semibold">{formatMontant(p.net)}</td>
-                          {prevExercice && <td className="px-3 py-2 num">{formatMontant(p.netPrecedent ?? 0)}</td>}
+                          <td className="px-3 py-2 num">{formatMontant(p.netPrecedent ?? 0)}</td>
                         </tr>
                       </React.Fragment>
                     );
@@ -377,11 +414,12 @@ export function EtatsFinanciersPage({
                 <table className="w-full text-[13px]">
                   <thead className="bg-[#EEF3F8] border-b border-[#DCE3EA] text-[11px] font-semibold uppercase tracking-wider text-[#5A6C7F]">
                     <tr>
-                      <th scope="col" className="text-left px-4 py-2.5 w-14">Réf</th>
-                      <th scope="col" className="text-left px-3 py-2.5">Libellé</th>
-                      <th scope="col" className="text-center px-2 py-2.5 w-12">Signe</th>
-                      <th scope="col" className="text-right px-4 py-2.5">Exercice N</th>
-                      {prevExercice && <th scope="col" className="text-right px-4 py-2.5">Exercice N-1</th>}
+                      <th scope="col" className="whitespace-nowrap text-left px-4 py-2.5 w-14">Réf</th>
+                      <th scope="col" className="whitespace-nowrap text-left px-3 py-2.5">Libellé</th>
+                      <th scope="col" className="whitespace-nowrap text-center px-2 py-2.5 w-12">Signe</th>
+                      <th scope="col" className="whitespace-nowrap text-center px-2 py-2.5 w-14">Note</th>
+                      <th scope="col" className="whitespace-nowrap text-right px-4 py-2.5">Exercice N</th>
+                      <th scope="col" className="whitespace-nowrap text-right px-4 py-2.5">Exercice N-1</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#EEF3F8]">
@@ -389,7 +427,7 @@ export function EtatsFinanciersPage({
                       <React.Fragment key={s.ref}>
                         {s.section && (
                           <tr className="bg-[#F4F7FA]">
-                            <td colSpan={prevExercice ? 5 : 4} className="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0B4878]">
+                            <td colSpan={6} className="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0B4878]">
                               {s.section}
                             </td>
                           </tr>
@@ -408,8 +446,9 @@ export function EtatsFinanciersPage({
                           <td className="px-4 py-2 font-mono-num font-bold">{s.ref}</td>
                           <td className="px-3 py-2">{s.libelle}</td>
                           <td className="px-2 py-2 text-center font-mono-num">{s.signe ?? ''}</td>
+                          <td className="px-2 py-2 text-center font-mono-num text-[#5A6C7F]">{NOTES_RESULTAT[s.ref] ?? ''}</td>
                           <td className="px-4 py-2 num font-semibold">{formatMontant(s.net)}</td>
-                          {prevExercice && <td className="px-4 py-2 num">{formatMontant(s.netPrecedent ?? 0)}</td>}
+                          <td className="px-4 py-2 num">{formatMontant(s.netPrecedent ?? 0)}</td>
                         </tr>
                       </React.Fragment>
                     ))}
@@ -426,7 +465,7 @@ export function EtatsFinanciersPage({
                     {formatMontant(etats.totalCharges)}
                   </span>
                 </div>
-                <table className="w-full text-[12.5px]">
+                <table className="w-full min-w-[520px] text-[12.5px]">
                   <tbody className="divide-y divide-[#EEF3F8]">
                     {etats.resultatCharges.map((p) => (
                       <React.Fragment key={p.ref}>
@@ -461,7 +500,7 @@ export function EtatsFinanciersPage({
                     {formatMontant(etats.totalProduits)}
                   </span>
                 </div>
-                <table className="w-full text-[12.5px]">
+                <table className="w-full min-w-[520px] text-[12.5px]">
                   <tbody className="divide-y divide-[#EEF3F8]">
                     {etats.resultatProduits.map((p) => (
                       <React.Fragment key={p.ref}>
@@ -507,9 +546,10 @@ export function EtatsFinanciersPage({
             <table className="w-full text-[13px]">
               <thead className="bg-[#EEF3F8] border-b border-[#DCE3EA] text-[11px] font-semibold uppercase tracking-wider text-[#5A6C7F]">
                 <tr>
-                  <th scope="col" className="text-left px-4 py-2.5 w-14">Réf</th>
-                  <th scope="col" className="text-left px-3 py-2.5">Rubrique</th>
-                  <th scope="col" className="text-right px-4 py-2.5">Montant ({bundle.dossier.deviseCode})</th>
+                  <th scope="col" className="whitespace-nowrap text-left px-4 py-2.5 w-14">Réf</th>
+                  <th scope="col" className="whitespace-nowrap text-left px-3 py-2.5">Rubrique</th>
+                  <th scope="col" className="whitespace-nowrap text-right px-4 py-2.5">Exercice N</th>
+                  <th scope="col" className="whitespace-nowrap text-right px-4 py-2.5">Exercice N-1</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EEF3F8]">
@@ -517,7 +557,7 @@ export function EtatsFinanciersPage({
                   <React.Fragment key={t.ref}>
                     {t.section && (
                       <tr className="bg-[#F4F7FA]">
-                        <td colSpan={3} className="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0B4878]">
+                        <td colSpan={4} className="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0B4878]">
                           {t.section}
                         </td>
                       </tr>
@@ -536,6 +576,7 @@ export function EtatsFinanciersPage({
                       <td className="px-4 py-2 font-mono-num font-bold">{t.ref}</td>
                       <td className="px-3 py-2">{t.libelle}</td>
                       <td className="px-4 py-2 num font-semibold">{formatMontant(t.net)}</td>
+                      <td className="px-4 py-2 num text-[#5A6C7F]">{formatMontant(etatsPrec?.tftLignes.find((x) => x.ref === t.ref)?.net ?? 0)}</td>
                     </tr>
                   </React.Fragment>
                 ))}
@@ -574,12 +615,12 @@ export function EtatsFinanciersPage({
                 TABLEAU EMPLOIS-RESSOURCES (FA–GZ)
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-[12.5px]">
+                <table className="w-full min-w-[520px] text-[12.5px]">
                   <thead className="bg-[#EEF3F8] border-b border-[#DCE3EA] text-[10.5px] font-semibold uppercase tracking-wider text-[#5A6C7F]">
                     <tr>
-                      <th scope="col" className="text-left px-3 py-2.5 w-12">Réf</th>
-                      <th scope="col" className="text-left px-2 py-2.5">Libellé</th>
-                      <th scope="col" className="text-right px-4 py-2.5">Montant N</th>
+                      <th scope="col" className="whitespace-nowrap text-left px-3 py-2.5 w-12">Réf</th>
+                      <th scope="col" className="whitespace-nowrap text-left px-2 py-2.5">Libellé</th>
+                      <th scope="col" className="whitespace-nowrap text-right px-4 py-2.5">Montant N</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#EEF3F8]">
@@ -757,13 +798,13 @@ export function EtatsFinanciersPage({
               <div className="px-5 py-3 bg-[#EEF3F8] border-b border-[#DCE3EA] font-display font-bold text-[15px] text-[#0F2236]">
                 Note 2 : Mouvements des immobilisations &amp; amortissements
               </div>
-              <table className="w-full text-[12.5px]">
+              <table className="w-full min-w-[520px] text-[12.5px]">
                 <thead className="bg-[#F4F7FA] border-b border-[#DCE3EA] text-[10.5px] uppercase text-[#5A6C7F]">
                   <tr>
-                    <th scope="col" className="text-left px-4 py-2">Poste</th>
-                    <th scope="col" className="text-right px-3 py-2">Brut</th>
-                    <th scope="col" className="text-right px-3 py-2">Amort.</th>
-                    <th scope="col" className="text-right px-4 py-2">Net</th>
+                    <th scope="col" className="whitespace-nowrap text-left px-4 py-2">Poste</th>
+                    <th scope="col" className="whitespace-nowrap text-right px-3 py-2">Brut</th>
+                    <th scope="col" className="whitespace-nowrap text-right px-3 py-2">Amort.</th>
+                    <th scope="col" className="whitespace-nowrap text-right px-4 py-2">Net</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#EEF3F8]">
@@ -938,7 +979,7 @@ export function EtatsFinanciersPage({
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
             {
-              title: 'Version e-bilan (.xlsx)',
+              title: 'Version e-bilan (.xlsm)',
               desc: 'Identification, bilan, compte de résultat, soldes de gestion, flux et contrôles dans un seul classeur.',
               href: '',
               btn: 'Télécharger l’e-bilan',
@@ -1001,7 +1042,7 @@ export function EtatsFinanciersPage({
               <button
                 type="button"
                 onClick={() =>
-                  ('ebilan' in card && card.ebilan ? exporterEBilan(bundle, exercice, etats) : api.downloadFile(card.href, 'export-compta'))
+                  ('ebilan' in card && card.ebilan ? api.downloadFile(`/api/dossiers/${bundle.dossier.id}/export/ebilan?exerciceId=${exercice.id}`, 'e-bilan.xlsm') : api.downloadFile(card.href, 'export-compta'))
                     .catch((err) => onNotify(err instanceof Error ? err.message : 'Export impossible', 'error'))
                 }
                 className="inline-flex items-center justify-center gap-2 h-9 px-4 rounded-lg bg-[#0B4878] hover:bg-[#083A63] text-white text-[13px] font-semibold"

@@ -32,7 +32,7 @@ interface Coll {
 // Ordre = parents avant enfants.
 const COLLS: Coll[] = [
   { key: 'utilisateurs', table: 'utilisateurs', json: ['preferences'], order: 'created_at, id' },
-  { key: 'dossiers', table: 'dossiers', order: 'created_at, id' },
+  { key: 'dossiers', table: 'dossiers', json: ['identite'], order: 'created_at, id' },
   { key: 'exercices', table: 'exercices', order: 'debut, id' },
   { key: 'comptes', table: 'comptes', order: 'numero, id' },
   { key: 'journaux', table: 'journaux', order: 'code, id' },

@@ -1,0 +1,5 @@
+/** Numéros de notes annexes de la liasse officielle (Système normal), par référence de poste. */
+export const NOTES_ACTIF: Record<string, string> = {"AD": "3", "AI": "3", "AP": "3", "AQ": "4", "BA": "5", "BB": "6", "BH": "17", "BI": "7", "BJ": "8", "BQ": "9", "BR": "10", "BS": "11", "BU": "12"};
+export const NOTES_PASSIF: Record<string, string> = {"CA": "13", "CB": "13", "CD": "14", "CE": "3e", "CF": "14", "CG": "14", "CH": "14", "CL": "15", "CM": "15", "DA": "16", "DB": "16", "DC": "16", "DH": "5", "DI": "7", "DJ": "17", "DK": "18", "DM": "19", "DN": "19", "DQ": "20", "DR": "20", "DV": "12"};
+export const NOTES_RESULTAT: Record<string, string> = {"TA": "21", "RA": "22", "RB": "6", "TB": "21", "TC": "21", "TD": "21", "TE": "6", "TF": "21", "TG": "21", "TH": "21", "TI": "12", "RC": "22", "RD": "6", "RE": "22", "RF": "6", "RG": "23", "RH": "24", "RI": "25", "RJ": "26", "RK": "27", "TJ": "28", "RL": "3C&28", "TK": "29", "TL": "28", "TM": "12", "RM": "29", "RN": "3C&28", "TN": "3D", "TO": "30", "RO": "3D", "RP": "30", "RQ": "30", "RS": "37"};
+export const NOTES_TFT: Record<string, string> = {};

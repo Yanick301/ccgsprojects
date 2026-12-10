@@ -114,6 +114,7 @@ export const api = {
     debut?: string;
     fin?: string;
     nif?: string;
+    acceptCgu?: boolean;
   }) =>
     request<{ token: string; user: UtilisateurCompte; dossier: Dossier; exercice: Exercice }>(
       '/api/auth/register',
@@ -239,7 +240,7 @@ export const api = {
 
   updateDossier: (
     id: string,
-    patch: Partial<Pick<Dossier, 'nom' | 'nif' | 'deviseCode' | 'regime' | 'modeBudget' | 'intangibiliteApresValidation'>>
+    patch: Partial<Pick<Dossier, 'nom' | 'nif' | 'deviseCode' | 'regime' | 'modeBudget' | 'intangibiliteApresValidation' | 'identite'>>
   ) =>
     request<{ dossier: Dossier }>(`/api/dossiers/${id}`, {
       method: 'PATCH',

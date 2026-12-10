@@ -56,7 +56,7 @@ export async function genererPdfDocument(
     principaux: 'Balance des comptes principaux (2 chiffres)',
     ecritures: 'Journal des écritures comptables',
     'grand-livre': 'Grand-livre comptable',
-    etats: 'États financiers OHADA',
+    etats: 'États financiers SYSCOHADA',
     fiche: "Fiche d'imputation comptable",
   };
 

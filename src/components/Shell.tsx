@@ -136,7 +136,7 @@ interface ShellProps {
   userName?: string;
   activeRole?: RoleMembre;
   onLogout: () => void;
-  onOpenLegal?: (page: 'mentions-legales' | 'confidentialite') => void;
+  onOpenLegal?: (page: 'mentions-legales' | 'confidentialite' | 'cgu') => void;
   children: React.ReactNode;
 }
 
@@ -507,8 +507,8 @@ export function Shell({
       {/* Colonne principale */}
       <div className="relative z-10 flex-1 min-w-0 flex flex-col">
         {/* Barre supérieure flottante en capsule Verre Liquide Niveau 2 */}
-        <header className="sticky top-0 z-30 px-3 sm:px-6 pt-3 no-print">
-          <div className="liquid-glass-2 liquid-rim rounded-full px-3 sm:px-5 py-2 flex flex-wrap xl:flex-nowrap items-center justify-between gap-2">
+        <header className="xl:sticky top-0 z-30 px-3 sm:px-6 pt-3 no-print">
+          <div className="liquid-glass-2 liquid-rim !bg-white/85 dark:!bg-[#0a2a4a]/90 backdrop-blur-2xl rounded-full px-3 sm:px-5 py-2 flex flex-wrap xl:flex-nowrap items-center justify-between gap-2">
             {/* Gauche : menu mobile + logo + menus à la Liiia */}
             <div className="flex items-center gap-3 min-w-0">
               <button
@@ -721,7 +721,7 @@ export function Shell({
               </button>)}
             </div>
           </div>
-          <div className="mt-2 flex flex-wrap items-center gap-2 px-1 min-w-0">
+          <div className="mt-2 flex flex-wrap items-center gap-2 px-2 py-1 min-w-0 w-fit max-w-full rounded-[20px] backdrop-blur-xl bg-white/85 dark:bg-[#0a2a4a]/90">
 
 
               <span
@@ -889,6 +889,13 @@ export function Shell({
                     className="hover:text-[var(--color-text)] cursor-pointer"
                   >
                     Confidentialité
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenLegal('cgu')}
+                    className="hover:text-[var(--color-text)] cursor-pointer"
+                  >
+                    Conditions
                   </button>
                 </>
               )}

@@ -65,7 +65,7 @@ interface LandingAuthPageProps {
   initialView?: 'landing' | 'auth';
   isDark?: boolean;
   onToggleTheme?: () => void;
-  onOpenLegal?: (page: 'mentions-legales' | 'confidentialite' | 'installation') => void;
+  onOpenLegal?: (page: 'mentions-legales' | 'confidentialite' | 'cgu' | 'installation') => void;
   onAuthenticated: (payload: AuthSuccessPayload) => void;
   onNotify: (msg: string, type?: 'success' | 'error' | 'info') => void;
 }
@@ -218,6 +218,8 @@ export function LandingAuthPage({
 
   const [authTour, setAuthTour] = useState<TourId | null>(null);
 
+  const [cguOk, setCguOk] = useState(false);
+
   const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError(null);
@@ -229,9 +231,14 @@ export function LandingAuthPage({
       setAuthError('La confirmation du mot de passe ne correspond pas.');
       return;
     }
+    if (!cguOk) {
+      setAuthError('Veuillez accepter les conditions d’utilisation pour créer votre compte.');
+      return;
+    }
     setSubmitting(true);
     try {
       const res = await api.register({
+        acceptCgu: true,
         nom,
         structureNom,
         email,
@@ -512,7 +519,7 @@ export function LandingAuthPage({
               <HeroGlassPlus3D />
             </div>
             <h2 className="font-display text-[36px] sm:text-[44px] leading-[1.05] tracking-tight">
-              <span className="font-light">La comptabilité OHADA,</span>
+              <span className="font-light">La comptabilité SYSCOHADA,</span>
               <br />
               <span className="font-extrabold text-[#42c6ae]">sans complication.</span>
             </h2>
@@ -697,6 +704,25 @@ export function LandingAuthPage({
                     />
                   </div>
 
+                  <label className="flex items-start gap-2.5 text-[13px] text-[#c5d4e3] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={cguOk}
+                      onChange={(e) => setCguOk(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 accent-[#42c6ae]"
+                    />
+                    <span>
+                      J’ai lu et j’accepte les{' '}
+                      <button type="button" onClick={() => onOpenLegal?.('cgu')} className="underline text-[#42c6ae] cursor-pointer">
+                        conditions d’utilisation
+                      </button>{' '}
+                      et la{' '}
+                      <button type="button" onClick={() => onOpenLegal?.('confidentialite')} className="underline text-[#42c6ae] cursor-pointer">
+                        politique de confidentialité
+                      </button>.
+                    </span>
+                  </label>
+
                   <GlassButton type="submit" variant="mint" size="lg" disabled={submitting} className="w-full">
                     {submitting ? 'Création en cours...' : "Créer le compte"}
                     <FlecheDroiteIcon className="w-4 h-4" />
@@ -842,7 +868,7 @@ export function LandingAuthPage({
   // PAGE D'ACCUEIL COMPLÈTE (13 SECTIONS LIQUID GLASS CCGS)
   // =========================================================================
   const heroWords = ['La', 'comptabilité'];
-  const heroBoldWords = ['OHADA,', 'sans', 'complication.'];
+  const heroBoldWords = ['SYSCOHADA,', 'sans', 'complication.'];
 
   return (
     <div className="min-h-[100svh] flex flex-col text-[var(--color-text)] overflow-x-hidden">
@@ -944,12 +970,12 @@ export function LandingAuthPage({
             {/* Gauche : Titre à deux graisses + 2 actions + sélecteur type de comptabilité */}
             <div className="lg:col-span-6 space-y-6">
               <div className="text-[12px] font-bold uppercase tracking-[0.05em] text-[#42c6ae]">
-                Logiciel comptable OHADA · SYSCOHADA et SYSCEBNL
+                Logiciel comptable SYSCOHADA et SYSCEBNL
               </div>
 
               <h1
                 className="font-display leading-[1.03] tracking-[-0.02em] text-white text-balance"
-                style={{ fontSize: 'clamp(2.4rem, 4.6vw, 4.1rem)' }}
+                style={{ fontSize: 'clamp(2.2rem, 4.1vw, 4.1rem)' }}
               >
                 <span className="font-light block">
                   {heroWords.map((w, i) => (
@@ -1027,7 +1053,7 @@ export function LandingAuthPage({
 
             {/* Droite : cockpit financier en verre liquide (journal en direct, courbe, bilan, TVA) */}
             <div className="lg:col-span-6 relative flex items-center justify-center lg:justify-end min-h-[470px]">
-              <div className="hidden sm:block"><HeroFinanceScene pointerX={pointer.x} pointerY={pointer.y} /></div>
+              <div className="hidden sm:block lg:[zoom:.7] xl:[zoom:.9] min-[1360px]:[zoom:1]"><HeroFinanceScene pointerX={pointer.x} pointerY={pointer.y} /></div>
               <div className="sm:hidden"><HeroGlassPlus3D pointerX={pointer.x} pointerY={pointer.y} /></div>
             </div>
           </div>
@@ -1188,6 +1214,13 @@ export function LandingAuthPage({
               className="hover:text-white cursor-pointer"
             >
               Politique de confidentialité
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegal?.('cgu')}
+              className="hover:text-white cursor-pointer"
+            >
+              Conditions d’utilisation
             </button>
             <button
               type="button"

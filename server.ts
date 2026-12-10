@@ -82,12 +82,14 @@ import { genererFacturePdf, genererPdfDocument } from './server/pdf';
 import { getSupabaseConfig, verifySupabaseConnection } from './server/supabase';
 import { envoyerMail, demarrerFileMail, smtpConfigure } from './server/mail';
 import { storeMode, storeLastError } from './server/store';
+import { genererEBilan } from './server/ebilan';
 import {
   calculerBalance,
   calculerBalancePrincipaux,
   calculerGrandLivre,
   genererFec,
   suggererComptesParRegles,
+  calculerEtatsFinanciers,
 } from './src/lib/accounting';
 import {
   genererExportBalanceLogiciel,
@@ -174,6 +176,11 @@ function csvCell(v: string | number | null | undefined): string {
   const s = String(v ?? '');
   if (/[;"\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
   return s;
+}
+
+function nomFichierEntite(nomDossier: string, suffixe: string, ext: string): string {
+  const base = nomDossier.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'entite';
+  return `${base}-${suffixe}.${ext}`;
 }
 
 async function startServer() {
@@ -779,16 +786,34 @@ async function startServer() {
       if (exportType === 'fec') {
         const txt = genererFec(bundle.ecritures, bundle.lignes, bundle.comptes, bundle.journaux, ex);
         res.setHeader('Content-Type', 'text/tab-separated-values; charset=utf-8');
-        res.setHeader('Content-Disposition', `attachment; filename="FEC-${bundle.dossier.id}-${ex.debut.slice(0, 4)}.txt"`);
+        res.setHeader('Content-Disposition', `attachment; filename="${nomFichierEntite(bundle.dossier.nom, `FEC-${ex.debut.slice(0, 4)}`, 'txt')}"`);
         return res.send('\uFEFF' + txt);
       }
 
       const inclureBrouillons = req.query.inclureBrouillons === '1' || req.query.inclureBrouillons === 'true';
 
+      if (exportType === 'ebilan') {
+        if (bundle.dossier.referentiel !== 'syscohada' || bundle.dossier.regime !== 'normal') {
+          return res.status(400).json({ error: 'La liasse e-bilan disponible correspond au Système normal SYSCOHADA. Ce dossier utilise un autre référentiel ou régime.' });
+        }
+        const idx = bundle.exercices.findIndex((x) => x.id === ex.id);
+        const prev = idx > 0 ? bundle.exercices[idx - 1] : null;
+        const etats = calculerEtatsFinanciers(bundle.dossier.regime, bundle.comptes, bundle.ecritures, bundle.lignes, ex.id, bundle.journaux, prev?.id, {
+          referentiel: bundle.dossier.referentiel,
+          deviseCode: bundle.dossier.deviseCode,
+          immobilisations: bundle.immobilisations,
+        });
+        const fichier = await genererEBilan({ bundle, exercice: ex, etats });
+        const nom = bundle.dossier.nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        res.setHeader('Content-Type', 'application/vnd.ms-excel.sheet.macroEnabled.12');
+        res.setHeader('Content-Disposition', `attachment; filename="${nomFichierEntite(bundle.dossier.nom, `liasse-${ex.fin.slice(0, 4)}`, 'xlsm')}"`);
+        return res.send(fichier);
+      }
+
       if (exportType === 'hypersoft') {
         const csv = genererExportHypersoftEcritures(bundle.ecritures, bundle.lignes, bundle.comptes, bundle.journaux, ex, { inclureBrouillons });
         res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-        res.setHeader('Content-Disposition', `attachment; filename="hypersoft-ecritures-${ex.debut.slice(0, 4)}.csv"`);
+        res.setHeader('Content-Disposition', `attachment; filename="${nomFichierEntite(bundle.dossier.nom, `hypersoft-ecritures-${ex.debut.slice(0, 4)}`, 'csv')}"`);
         return res.send('\uFEFF' + csv);
       }
 
@@ -796,14 +821,14 @@ async function startServer() {
         const bal = calculerBalance(bundle.comptes, bundle.ecritures, bundle.lignes, ex.id, { journaux: bundle.journaux, inclureBrouillons });
         const csv = genererExportBalanceLogiciel('hypersoft', bal);
         res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-        res.setHeader('Content-Disposition', `attachment; filename="hypersoft-balance-${ex.debut.slice(0, 4)}.csv"`);
+        res.setHeader('Content-Disposition', `attachment; filename="${nomFichierEntite(bundle.dossier.nom, `hypersoft-balance-${ex.debut.slice(0, 4)}`, 'csv')}"`);
         return res.send('\uFEFF' + csv);
       }
 
       if (exportType === 'perfecto') {
         const csv = genererExportPerfectoEcritures(bundle.ecritures, bundle.lignes, bundle.comptes, bundle.journaux, ex, { inclureBrouillons });
         res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-        res.setHeader('Content-Disposition', `attachment; filename="perfecto-ecritures-${ex.debut.slice(0, 4)}.csv"`);
+        res.setHeader('Content-Disposition', `attachment; filename="${nomFichierEntite(bundle.dossier.nom, `perfecto-ecritures-${ex.debut.slice(0, 4)}`, 'csv')}"`);
         return res.send('\uFEFF' + csv);
       }
 
@@ -811,14 +836,14 @@ async function startServer() {
         const bal = calculerBalance(bundle.comptes, bundle.ecritures, bundle.lignes, ex.id, { journaux: bundle.journaux, inclureBrouillons });
         const csv = genererExportBalanceLogiciel('perfecto', bal);
         res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-        res.setHeader('Content-Disposition', `attachment; filename="perfecto-balance-${ex.debut.slice(0, 4)}.csv"`);
+        res.setHeader('Content-Disposition', `attachment; filename="${nomFichierEntite(bundle.dossier.nom, `perfecto-balance-${ex.debut.slice(0, 4)}`, 'csv')}"`);
         return res.send('\uFEFF' + csv);
       }
 
       if (exportType === 'sage') {
         const txt = genererExportSageEcritures(bundle.ecritures, bundle.lignes, bundle.comptes, bundle.journaux, ex, { inclureBrouillons });
         res.setHeader('Content-Type', 'text/tab-separated-values; charset=utf-8');
-        res.setHeader('Content-Disposition', `attachment; filename="sage100-ecritures-${ex.debut.slice(0, 4)}.txt"`);
+        res.setHeader('Content-Disposition', `attachment; filename="${nomFichierEntite(bundle.dossier.nom, `sage100-ecritures-${ex.debut.slice(0, 4)}`, 'txt')}"`);
         return res.send('\uFEFF' + txt);
       }
 
@@ -832,7 +857,7 @@ async function startServer() {
             ),
           ];
           res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-          res.setHeader('Content-Disposition', `attachment; filename="balance-${ex.debut.slice(0, 4)}.csv"`);
+          res.setHeader('Content-Disposition', `attachment; filename="${nomFichierEntite(bundle.dossier.nom, `balance-${ex.debut.slice(0, 4)}`, 'csv')}"`);
           return res.send('\uFEFF' + rows.join('\n'));
         }
         if (exportType === 'principaux') {
@@ -842,7 +867,7 @@ async function startServer() {
             ...princ.map((p) => [p.racine, p.nbComptes, p.totalDebit, p.totalCredit, p.soldeDebiteur, p.soldeCrediteur].join(';')),
           ];
           res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-          res.setHeader('Content-Disposition', `attachment; filename="balance-principaux-${ex.debut.slice(0, 4)}.csv"`);
+          res.setHeader('Content-Disposition', `attachment; filename="${nomFichierEntite(bundle.dossier.nom, `balance-principaux-${ex.debut.slice(0, 4)}`, 'csv')}"`);
           return res.send('\uFEFF' + rows.join('\n'));
         }
         if (exportType === 'grand-livre') {
@@ -858,7 +883,7 @@ async function startServer() {
             ),
           ];
           res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-          res.setHeader('Content-Disposition', `attachment; filename="grand-livre-${ex.debut.slice(0, 4)}.csv"`);
+          res.setHeader('Content-Disposition', `attachment; filename="${nomFichierEntite(bundle.dossier.nom, `grand-livre-${ex.debut.slice(0, 4)}`, 'csv')}"`);
           return res.send('\uFEFF' + rows.join('\n'));
         }
       }
@@ -879,7 +904,7 @@ async function startServer() {
       );
 
       res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', `attachment; filename="${exportType}-${ex.debut.slice(0, 4)}.pdf"`);
+      res.setHeader('Content-Disposition', `attachment; filename="${nomFichierEntite(bundle.dossier.nom, `${exportType}-${ex.debut.slice(0, 4)}`, 'pdf')}"`);
       res.send(Buffer.from(pdfBytes));
     } catch (err) {
       handleError(res, err, 500);

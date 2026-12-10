@@ -72,7 +72,7 @@ function readInitialRoute(): RouteKey {
 
 export default function App() {
   const [authUser, setAuthUser] = useState<UtilisateurCompte | null>(null);
-  const [publicSubPage, setPublicSubPage] = useState<'none' | 'mentions-legales' | 'confidentialite' | 'installation'>('none');
+  const [publicSubPage, setPublicSubPage] = useState<'none' | 'mentions-legales' | 'confidentialite' | 'cgu' | 'installation'>('none');
 
   const [locale, setLocale] = useState<Locale>(() => {
     try {

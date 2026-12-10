@@ -1,3 +1,4 @@
+import { CGU, CONFIDENTIALITE, EDITEUR, VERSION_CGU } from '../lib/legal';
 import React from 'react';
 import {
   AlerteIcon,
@@ -145,7 +146,8 @@ export type SystemPageKind =
   | 'maintenance'
   | 'acces-refuse'
   | 'mentions-legales'
-  | 'confidentialite';
+  | 'confidentialite'
+  | 'cgu';
 
 export function SystemStatusPage({
   kind,
@@ -156,7 +158,7 @@ export function SystemStatusPage({
   onBack: () => void;
   onRetry?: () => void;
 }) {
-  if (kind === 'mentions-legales' || kind === 'confidentialite') {
+  if (kind === 'mentions-legales' || kind === 'confidentialite' || kind === 'cgu') {
     const isMentions = kind === 'mentions-legales';
     return (
       <div className="relative min-h-screen bg-[#061f3a] text-white overflow-hidden px-4 py-12">
@@ -174,31 +176,45 @@ export function SystemStatusPage({
           <GlassSurface level={2} tone="dark" className="p-8 space-y-5">
             <GlassBadge tone="mint">CCGS Conseils et Expertises</GlassBadge>
             <h1 className="font-display text-[28px] sm:text-[34px] font-bold text-white">
-              {isMentions ? 'Mentions légales' : 'Politique de confidentialité'}
+              {isMentions ? 'Mentions légales' : kind === 'cgu' ? 'Conditions générales d’utilisation' : 'Politique de confidentialité'}
             </h1>
             {isMentions ? (
               <div className="space-y-4 text-[14px] text-[#c5d4e3] leading-relaxed">
+                {([
+                  ['Éditeur', EDITEUR.denomination],
+                  ['Forme juridique', EDITEUR.formeJuridique],
+                  ['Capital', EDITEUR.capital],
+                  ['Siège social', EDITEUR.siege],
+                  ['Immatriculation (RCCM)', EDITEUR.immatriculation],
+                  ['IFU', EDITEUR.ifu],
+                  ['Directeur de la publication', EDITEUR.directeurPublication],
+                  ['Contact', EDITEUR.contact],
+                  ['Hébergement', EDITEUR.hebergeur],
+                  ['Droit applicable', EDITEUR.droitApplicable],
+                  ['Autorité de protection des données', EDITEUR.autoriteProtection],
+                ] as const).map(([k, v]) => (
+                  <p key={k}>
+                    <strong className="text-white">{k} :</strong> {v || <em className="text-[#8fa6bd]">à compléter</em>}
+                  </p>
+                ))}
                 <p>
-                  <strong className="text-white">Éditeur du logiciel :</strong> COMPTA+, logiciel comptable dédié aux référentiels SYSCOHADA révisé et SYSCEBNL, appuyé par le cabinet <strong>CCGS Conseils et Expertises</strong>.
-                </p>
-                <p>
-                  <strong className="text-white">Objet :</strong> Tenue de la comptabilité générale, auxiliaire, analytique et budgétaire des entreprises, associations, fondations et projets de l’espace OHADA.
+                  <strong className="text-white">Logiciel :</strong> COMPTA+, logiciel comptable dédié aux référentiels SYSCOHADA révisé et SYSCEBNL, appuyé par le cabinet <strong>CCGS Conseils et Expertises</strong>.
                 </p>
                 <p>
                   <strong className="text-white">Propriété intellectuelle :</strong> La marque COMPTA+, son interface et ses modèles d’états sont protégés par le droit de la propriété intellectuelle.
                 </p>
               </div>
             ) : (
-              <div className="space-y-4 text-[14px] text-[#c5d4e3] leading-relaxed">
-                <p>
-                  <strong className="text-white">Cloisonnement des données :</strong> Chaque dossier est isolé et accessible selon les droits de chacun (Administration, Collaboration, Inspection).
-                </p>
-                <p>
-                  <strong className="text-white">Piste d’audit :</strong> Toute écriture validée est datée et consignée dans la piste d’audit.
-                </p>
-                <p>
-                  <strong className="text-white">Vos droits :</strong> Vous pouvez exporter vos données à tout moment en FEC, JSON, CSV ou PDF.
-                </p>
+              <div className="space-y-5 text-[14px] text-[#c5d4e3] leading-relaxed">
+                {kind === 'cgu' && <p className="text-[12.5px] text-[#8fa6bd]">Version {VERSION_CGU}</p>}
+                {(kind === 'cgu' ? CGU : CONFIDENTIALITE).map((sec) => (
+                  <section key={sec.titre} className="space-y-2">
+                    <h2 className="font-display text-[16px] font-bold text-white">{sec.titre}</h2>
+                    {sec.paragraphes.map((t) => (
+                      <p key={t}>{t}</p>
+                    ))}
+                  </section>
+                ))}
               </div>
             )}
           </GlassSurface>
@@ -208,7 +224,7 @@ export function SystemStatusPage({
   }
 
   const copy: Record<
-    Exclude<SystemPageKind, 'mentions-legales' | 'confidentialite'>,
+    Exclude<SystemPageKind, 'mentions-legales' | 'confidentialite' | 'cgu'>,
     { code: string; title: string; desc: string; icon: React.ComponentType<{ className?: string }> }
   > = {
     '404': {

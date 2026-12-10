@@ -1,3 +1,4 @@
+import { VERSION_CGU } from '../src/lib/legal';
 import crypto from 'node:crypto';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import fs from 'node:fs';
@@ -154,6 +155,7 @@ export function creerDossier(input: {
     nif: input.nif?.trim() || undefined,
     modeBudget: input.type === 'association' || input.type === 'projet' ? 'conventionnel' : 'aucun',
     intangibiliteApresValidation: true,
+    identite: {},
     ownerUserId: input.ownerUserId,
     createdAt: new Date().toISOString(),
   };
@@ -686,7 +688,7 @@ export function creerJournal(dossierId: string, code: string, libelle: string, t
 
 export function modifierParametresDossier(
   dossierId: string,
-  patch: Partial<Pick<Dossier, 'nom' | 'nif' | 'deviseCode' | 'regime' | 'modeBudget' | 'intangibiliteApresValidation'>>
+  patch: Partial<Pick<Dossier, 'nom' | 'nif' | 'deviseCode' | 'regime' | 'modeBudget' | 'intangibiliteApresValidation' | 'identite'>>
 ) {
   const db = getDb();
   const d = db.dossiers.find((x) => x.id === dossierId);
@@ -694,6 +696,14 @@ export function modifierParametresDossier(
   if (patch.nom !== undefined && patch.nom.trim()) d.nom = patch.nom.trim();
   if (patch.nif !== undefined) d.nif = patch.nif?.trim() || undefined;
   if (patch.deviseCode !== undefined && patch.deviseCode.trim()) d.deviseCode = patch.deviseCode.trim().toUpperCase();
+  if (patch.identite && typeof patch.identite === 'object') {
+    const propre: Record<string, string | boolean> = {};
+    for (const [k, v] of Object.entries(patch.identite as Record<string, unknown>)) {
+      if (typeof v === 'boolean') propre[k] = v;
+      else if (typeof v === 'string' && v.trim()) propre[k] = v.trim().slice(0, 300);
+    }
+    d.identite = propre as Dossier['identite'];
+  }
   if (patch.regime !== undefined) d.regime = patch.regime;
   if (patch.modeBudget !== undefined) d.modeBudget = patch.modeBudget;
   if (patch.intangibiliteApresValidation !== undefined) d.intangibiliteApresValidation = patch.intangibiliteApresValidation;
@@ -1530,8 +1540,10 @@ export function registerAdminAccount(input: {
   debut?: string;
   fin?: string;
   nif?: string;
+  acceptCgu?: boolean;
 }) {
   const db = getDb();
+  if (input.acceptCgu !== true) throw new Error('L’acceptation des conditions d’utilisation est obligatoire.');
   const email = (input.email || '').trim().toLowerCase();
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     throw new Error('Adresse e-mail professionnelle valide requise.');
@@ -1558,6 +1570,7 @@ export function registerAdminAccount(input: {
     expireLe: null,
     ownerAdminId: null,
     passwordHash,
+    cguAcceptees: `${VERSION_CGU}@${now}`,
     createdAt: now,
   };
   db.utilisateurs.push(stored);

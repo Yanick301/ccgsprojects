@@ -5,7 +5,7 @@ const MINT = '#42c6ae';
 
 /** Bandeau défilant : référentiels et formats pris en charge. */
 export function StandardsMarquee() {
-  const items = ['SYSCOHADA révisé', 'SYSCEBNL', 'OHADA', 'Export Excel .xlsx', 'Import .xlsx / CSV', 'FEC', 'Grand livre', 'Balance', 'Bilan', 'Compte de résultat', 'Lettrage', 'Immobilisations'];
+  const items = ['SYSCOHADA révisé', 'SYSCEBNL', 'Export Excel .xlsx', 'Import .xlsx / CSV', 'FEC', 'Grand livre', 'Balance', 'Bilan', 'Compte de résultat', 'Lettrage', 'Immobilisations'];
   const row = [...items, ...items];
   return (
     <section aria-label="Référentiels et formats" className="relative overflow-hidden py-6 bg-[#061f3a] border-y border-white/10">

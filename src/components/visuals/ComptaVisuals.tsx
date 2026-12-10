@@ -426,7 +426,7 @@ export function MindlySealBadge({ className = '' }: { className?: string }) {
           <path id="ohada-seal-path" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
         </defs>
         <text fill="#c5d4e3" fontSize="8.3" fontWeight="700" letterSpacing="2.3">
-          <textPath href="#ohada-seal-path">SYSCOHADA · SYSCEBNL · OHADA ·</textPath>
+          <textPath href="#ohada-seal-path">COMPTA+ · SYSCOHADA · SYSCEBNL ·</textPath>
         </text>
       </svg>
       <svg viewBox="0 0 24 24" className="absolute w-5 h-5 text-[#42c6ae]" fill="currentColor">

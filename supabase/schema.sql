@@ -40,8 +40,11 @@ CREATE TABLE IF NOT EXISTS public.utilisateurs (
   owner_admin_id text,
   password_hash text,
   preferences jsonb NOT NULL DEFAULT '{"alertTva": true, "alertBrouillons": true, "alertCloture": false}'::jsonb,
+  cgu_acceptees text,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+
+ALTER TABLE public.utilisateurs ADD COLUMN IF NOT EXISTS cgu_acceptees text;
 
 CREATE TABLE IF NOT EXISTS public.password_resets (
   id text PRIMARY KEY,
@@ -69,11 +72,14 @@ CREATE TABLE IF NOT EXISTS public.dossiers (
   devise_code text NOT NULL DEFAULT 'XOF',
   devise_decimales smallint NOT NULL DEFAULT 0 CHECK (devise_decimales BETWEEN 0 AND 4),
   nif text,
+  identite jsonb NOT NULL DEFAULT '{}'::jsonb,
   mode_budget public.mode_budget NOT NULL DEFAULT 'aucun',
   intangibilite_apres_validation boolean NOT NULL DEFAULT true,
   owner_user_id text REFERENCES public.utilisateurs(id) ON DELETE SET NULL DEFERRABLE INITIALLY DEFERRED,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+
+ALTER TABLE public.dossiers ADD COLUMN IF NOT EXISTS identite jsonb NOT NULL DEFAULT '{}'::jsonb;
 
 CREATE TABLE IF NOT EXISTS public.exercices (
   id text PRIMARY KEY,

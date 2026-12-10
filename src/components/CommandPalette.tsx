@@ -88,7 +88,7 @@ export function CommandPalette({
       { id: 'r-saisie', category: 'Écrans', label: 'Saisie des écritures', hint: 'Nouvelle pièce en partie double', keywords: 'ecriture journal debit credit', icon: EcritureIcon, onSelect: go('saisie') },
       { id: 'r-pieces', category: 'Écrans', label: 'Pièces justificatives', hint: 'Factures et documents rattachés', keywords: 'facture justificatif pdf', icon: PieceIcon, onSelect: go('pieces') },
       { id: 'r-journaux', category: 'Écrans', label: 'Journaux auxiliaires', hint: 'AC, VT, BQ, CA, OD', keywords: 'achats ventes banque caisse', icon: JournalIcon, onSelect: go('journaux') },
-      { id: 'r-plan', category: 'Écrans', label: 'Plan comptable', hint: 'Classes 1 à 9 OHADA / SYSCEBNL', keywords: 'comptes classes ohada syscebnl', icon: PlanComptableIcon, onSelect: go('plan') },
+      { id: 'r-plan', category: 'Écrans', label: 'Plan comptable', hint: 'Classes 1 à 9 SYSCOHADA / SYSCEBNL', keywords: 'comptes classes syscohada ohada syscebnl', icon: PlanComptableIcon, onSelect: go('plan') },
       { id: 'r-gl', category: 'Écrans', label: 'Grand livre', hint: 'Mouvements détaillés par compte', keywords: 'grand livre historique compte', icon: GrandLivreIcon, onSelect: go('grand-livre') },
       { id: 'r-bal', category: 'Écrans', label: 'Balance générale', hint: 'Soldes débiteurs, créditeurs et âgée', keywords: 'balance agee soldes', icon: BalanceIcon, onSelect: go('balance') },
       { id: 'r-etats', category: 'Écrans', label: 'États financiers', hint: 'Bilan, Compte de résultat, TFT, TVA & Notes', keywords: 'bilan resultat tft tva liasse syscebnl', icon: BilanIcon, onSelect: go('etats') },
